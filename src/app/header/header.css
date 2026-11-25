@@ -1,0 +1,21 @@
+:host {
+  display: block;
+  background-color: #1e293b;
+  color: white;
+  text-align: center;
+  padding: 35px;
+}
+
+h1 {
+  color: #f59e0b;
+  font-size: 36px;
+  margin: 0;
+}
+
+h2 {
+  font-size: 24px;
+}
+
+p {
+  color: #cbd5e1;
+}

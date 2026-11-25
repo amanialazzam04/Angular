@@ -1,0 +1,61 @@
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 30px;
+  background-color: #f1f5f9;
+}
+
+h2 {
+  width: 100%;
+  text-align: center;
+  color: #1e293b;
+  font-size: 28px;
+}
+
+div {
+  background-color: white;
+  width: 200px;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 10px #00000015;
+}
+
+img {
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+}
+
+h3 {
+  color: #1e293b;
+}
+
+p {
+  color: #64748b;
+}
+
+button {
+  background-color: #f59e0b;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 100%;
+}
+
+button:hover {
+  background-color: #d97706;
+}
+
+button:disabled {
+  background-color: #cbd5e1;
+  cursor: not-allowed;
+}
+
+hr {
+  display: none;
+}

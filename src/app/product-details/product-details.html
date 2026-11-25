@@ -1,0 +1,25 @@
+
+
+<h2>Product Details</h2>
+
+<h3>{{ productName }}</h3>
+
+<p>{{ productDescription }}</p>
+
+<p>Price: ${{ productPrice }}</p>
+
+<p>Available: {{ isAvailable }}</p>
+
+<button (click)="decreaseQuantity()">-</button>
+
+<span>{{ quantity() }}</span>
+
+<button (click)="increaseQuantity()">+</button>
+
+<br><br>
+
+<button
+  [disabled]="!isAvailable"
+  (click)="addToCart()">
+  Add to Cart
+</button>
