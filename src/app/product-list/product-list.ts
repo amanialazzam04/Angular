@@ -9,41 +9,85 @@ import { Component } from '@angular/core';
 })
 export class ProductList {
 
+  selectedCategory: string = "All Products";
+  orderStatus: string = "Pending";
+
+  changeStatus(status: string): void {
+  this.orderStatus = status;
+}
+
   products = [
     {
+      id: 1,
       name: "Laptop",
-      description: "High-performance laptop",
-      price: 750,
-      image: "images/laptop.jpg",
-      isAvailable: true
+      price: 850,
+      category: "Electronics",
+      isAvailable: true,
+      discount: 15,
+      image: "images/laptop.jpg"
     },
     {
+      id: 2,
       name: "Smartphone",
-      description: "Latest smartphone",
       price: 450,
-      image: "images/phone.jpg",
-      isAvailable: true
+      category: "Electronics",
+      isAvailable: true,
+      discount: 0,
+      image: "images/phone.jpg"
     },
     {
+      id: 3,
       name: "Headphones",
-      description: "Wireless headphones",
-      price: 80,
-      image: "images/headphones.jpg",
-      isAvailable: true
-    },
-    {
-      name: "Smart Watch",
-      description: "Smart fitness watch",
       price: 120,
-      image: "images/watch.jpg",
-      isAvailable: true
+      category: "Accessories",
+      isAvailable: false,
+      discount: 10,
+      image: "images/headphones.jpg"
     },
     {
+      id: 4,
+      name: "Smart Watch",
+      price: 180,
+      category: "Accessories",
+      isAvailable: true,
+      discount: 20,
+      image: "images/watch.jpg"
+    },
+    {
+      id: 5,
+      name: "Tablet",
+      price: 300,
+      category: "Electronics",
+      isAvailable: false,
+      discount: 5,
+      image: "images/tablet.jpg"
+    },
+    {
+      id: 6,
       name: "Keyboard",
-      description: "Mechanical keyboard",
+      price: 65,
+      category: "Accessories",
+      isAvailable: true,
+      discount: 0,
+      image: "images/keyboard.jpg"
+    },
+    {
+      id: 7,
+      name: "Gaming Mouse",
       price: 45,
-      image: "images/keyboard.jpg",
-      isAvailable: false
+      category: "Accessories",
+      isAvailable: true,
+      discount: 10,
+      image: "images/mouse.jpg"
+    },
+    {
+      id: 8,
+      name: "Monitor",
+      price: 220,
+      category: "Electronics",
+      isAvailable: false,
+      discount: 0,
+      image: "images/monitor.jpg"
     }
   ];
 
@@ -52,4 +96,3 @@ export class ProductList {
   }
 
 }
-
