@@ -1,0 +1,47 @@
+:host {
+  display: block;
+  padding: 40px;
+  background-color: #f1f5f9;
+}
+
+h2 {
+  text-align: center;
+  color: #1e293b;
+  margin-bottom: 30px;
+}
+
+.categories-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.category-card {
+  background-color: white;
+  width: 250px;
+  padding: 30px;
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px #00000015;
+}
+
+.category-card h3 {
+  color: #1e293b;
+  font-size: 22px;
+}
+
+button {
+  background-color: #f59e0b;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.loading {
+  text-align: center;
+  color: orange;
+  font-size: 20px;
+}

@@ -1,25 +1,53 @@
-
-
 <h2>Product Details</h2>
 
-<h3>{{ productName }}</h3>
+@if (productFound) {
 
-<p>{{ productDescription }}</p>
+  <img [src]="productImage" [alt]="productName">
 
-<p>Price: ${{ productPrice }}</p>
+  <h3>{{ productName }}</h3>
 
-<p>Available: {{ isAvailable }}</p>
+  <p>{{ productDescription }}</p>
 
-<button (click)="decreaseQuantity()">-</button>
+  <p class="price">Price: {{ productPrice }} JD</p>
 
-<span>{{ quantity() }}</span>
+  <p>Category: {{ productCategory }}</p>
 
-<button (click)="increaseQuantity()">+</button>
+  @if (isAvailable) {
+    <p class="available">In Stock</p>
+  } @else {
+    <p class="unavailable">Out of Stock</p>
+  }
+
+  @if (productDiscount > 0) {
+    <p>Discount: {{ productDiscount }}%</p>
+  } @else {
+    <p>No Discount</p>
+  }
+
+  <button (click)="decreaseQuantity()">-</button>
+
+  <span>{{ quantity() }}</span>
+
+  <button (click)="increaseQuantity()">+</button>
+
+  <br><br>
+
+  <button
+    [disabled]="!isAvailable"
+    (click)="addToCart()">
+    Add to Cart
+  </button>
+
+} @else {
+
+  <h3>Product Not Found</h3>
+
+  <p>The requested product does not exist.</p>
+
+}
 
 <br><br>
 
-<button
-  [disabled]="!isAvailable"
-  (click)="addToCart()">
-  Add to Cart
+<button routerLink="/products">
+  Back to Products
 </button>

@@ -1,4 +1,3 @@
-
 import { ShoppingCart } from './shopping-cart/shopping-cart';
 import { FormsModule } from '@angular/forms';
 import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
@@ -10,28 +9,16 @@ import { Navbar } from './navbar/navbar';
 import { ProductList } from './product-list/product-list';
 import { ProductDetails } from './product-details/product-details';
 import { Footer } from './footer/footer';
+import { Home } from './home/home';
+import { Categories } from './categories/categories';
+import { NotFound } from './not-found/not-found';
 
 @NgModule({
-  declarations: [
-    App,
-    Header,
-    Navbar,
-    ProductList,
-    Footer
-  ],
+  declarations: [App, Header, Navbar, ProductList, Footer, Home, Categories, NotFound],
 
-  imports: [
-    BrowserModule,
-    AppRoutingModule,
-    FormsModule,
-    ProductDetails,
-    ShoppingCart
-  ],
+  imports: [BrowserModule, AppRoutingModule, FormsModule, ProductDetails, ShoppingCart],
 
-  providers: [
-    provideBrowserGlobalErrorListeners(),
-    provideClientHydration()
-  ],
+  providers: [provideBrowserGlobalErrorListeners(), provideClientHydration()],
 
   bootstrap: [App],
 })

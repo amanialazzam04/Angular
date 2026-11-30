@@ -1,9 +1,13 @@
-<button (click)="changePage('Home')">Home</button>
+<nav>
+  <a routerLink="/home" routerLinkActive="active">
+    Home
+  </a>
 
-<button (click)="changePage('Products')">Products</button>
+  <a routerLink="/products" routerLinkActive="active">
+    Products
+  </a>
 
-<button (click)="changePage('About Us')">About Us</button>
-
-<button (click)="changePage('Contact Us')">Contact Us</button>
-
-<p>Selected Page: {{ selectedPage }}</p>
+  <a routerLink="/categories" routerLinkActive="active">
+    Categories
+  </a>
+</nav>

@@ -1,26 +1,20 @@
-:host {
-  display: block;
-  background-color: #334155;
-  text-align: center;
-  padding: 15px;
-  color: white;
+nav {
+  background-color: #222;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
 }
 
-button {
-  background-color: transparent;
+nav a {
   color: white;
-  border: none;
-  padding: 10px 20px;
-  cursor: pointer;
-  font-size: 16px;
+  text-decoration: none;
+  font-size: 18px;
+  padding: 10px 15px;
 }
 
-button:hover {
-  background-color: #f59e0b;
+nav a.active {
+  background-color: orange;
+  color: white;
   border-radius: 5px;
-}
-
-p {
-  color: #f59e0b;
-  margin-bottom: 0;
 }

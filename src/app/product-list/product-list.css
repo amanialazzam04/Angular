@@ -105,3 +105,6 @@ button {
 .order-status button {
   margin: 5px;
 }
+.product-card button {
+  margin-top: 10px;
+}

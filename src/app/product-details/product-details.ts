@@ -1,13 +1,23 @@
+import {
+  Component,
+  signal,
+  Input,
+  Output,
+  EventEmitter,
+  OnInit
+} from '@angular/core';
 
-import { Component, signal, Input, Output, EventEmitter } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ProductList } from '../product-list/product-list';
 
 @Component({
   selector: 'app-product-details',
   standalone: true,
+  imports: [RouterLink],
   templateUrl: './product-details.html',
   styleUrl: './product-details.css'
 })
-export class ProductDetails {
+export class ProductDetails implements OnInit {
 
   @Input() productName: string = "";
   @Input() productDescription: string = "";
@@ -19,7 +29,47 @@ export class ProductDetails {
     quantity: number;
   }>();
 
+  productId: number = 0;
+  productImage: string = "";
+  productCategory: string = "";
+  productDiscount: number = 0;
+  productFound: boolean = true;
+
   quantity = signal(1);
+
+  constructor(private route: ActivatedRoute) {}
+
+  ngOnInit(): void {
+
+    this.route.paramMap.subscribe(params => {
+
+      const id = params.get('id');
+
+      if (id === null) {
+        return;
+      }
+
+      this.productId = Number(id);
+
+      const product = ProductList.products.find(
+        p => p.id === this.productId
+      );
+
+      this.productFound = !!product;
+
+      if (product) {
+        this.productName = product.name;
+        this.productPrice = product.price;
+        this.productImage = product.image;
+        this.productCategory = product.category;
+        this.productDiscount = product.discount;
+        this.isAvailable = product.isAvailable;
+        this.quantity.set(1);
+      }
+
+    });
+
+  }
 
   increaseQuantity(): void {
     this.quantity.update(q => q + 1);

@@ -2,22 +2,6 @@
 
 <app-navbar></app-navbar>
 
-<app-product-list></app-product-list>
+<router-outlet></router-outlet>
 
-<app-product-details
-  [productName]="productName()"
-  [productDescription]="productDescription()"
-  [productPrice]="productPrice()"
-  [isAvailable]="productAvailability()"
-  (addToCartEvent)="receiveCartData($event)">
-</app-product-details>
-
-<app-shopping-cart
-  [productName]="cartProductName()"
-  [productPrice]="cartProductPrice()"
-  [quantity]="cartQuantity()">
-</app-shopping-cart>
-<button (click)="showLaptop()">Show Laptop</button>
-
-<button (click)="showHeadphones()">Show Headphones</button>
 <app-footer></app-footer>

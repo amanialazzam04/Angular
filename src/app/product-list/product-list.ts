@@ -16,7 +16,7 @@ export class ProductList {
   this.orderStatus = status;
 }
 
-  products = [
+ static products = [
     {
       id: 1,
       name: "Laptop",
@@ -90,7 +90,7 @@ export class ProductList {
       image: "images/monitor.jpg"
     }
   ];
-
+products = ProductList.products;
   buyProduct(name: string): void {
     alert("You selected " + name);
   }
