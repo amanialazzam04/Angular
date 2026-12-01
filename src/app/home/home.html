@@ -7,6 +7,25 @@
 
   <a routerLink="/categories">View Categories</a>
 </section>
+<section class="overview">
+
+  <h2>ELECTROSHOP OVERVIEW</h2>
+
+  <div class="overview-container">
+
+    <div class="overview-card">
+      <h3>{{ totalProducts }}</h3>
+      <p>Total Products</p>
+    </div>
+
+    <div class="overview-card">
+      <h3>{{ availableProducts }}</h3>
+      <p>Available Products</p>
+    </div>
+
+  </div>
+
+</section>
 
 <section class="offers">
   <h2>Special Offers</h2>
@@ -14,4 +33,34 @@
   <p>Get up to 20% off on selected products!</p>
 
   <a routerLink="/products">Explore Products</a>
+</section>
+
+<section class="featured">
+
+  <h2>Featured Products</h2>
+
+  <div class="featured-container">
+
+    @for (product of featuredProducts; track product.id) {
+
+      <div class="featured-card">
+
+        <img [src]="product.image" [alt]="product.name">
+
+        <h3>{{ product.name }}</h3>
+
+        <p>Price: {{ product.price }} JD</p>
+
+        <a [routerLink]="['/products', product.id]">
+          View Details
+        </a>
+
+      </div>
+
+    } @empty {
+      <p>No featured products available.</p>
+    }
+
+  </div>
+
 </section>

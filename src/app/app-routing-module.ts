@@ -7,8 +7,10 @@ import { ProductList } from './product-list/product-list';
 import { Categories } from './categories/categories';
 import { ProductDetails } from './product-details/product-details';
 import { NotFound } from './not-found/not-found';
+import { AddProduct } from './add-product/add-product';
 
 const routes: Routes = [
+  { path: 'add-product', component: AddProduct },
   { path: '', component: Home },
   { path: 'home', component: Home },
   { path: 'products', component: ProductList },

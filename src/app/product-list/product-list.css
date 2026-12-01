@@ -108,3 +108,12 @@ button {
 .product-card button {
   margin-top: 10px;
 }
+.product-card .delete-btn {
+  background-color: #dc2626;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin: 5px;
+}

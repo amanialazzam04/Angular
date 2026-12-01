@@ -4,11 +4,12 @@ import {
   Input,
   Output,
   EventEmitter,
-  OnInit
+  OnInit,
+  inject
 } from '@angular/core';
 
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { ProductList } from '../product-list/product-list';
+import { ProductService } from '../services/product.service';
 
 @Component({
   selector: 'app-product-details',
@@ -18,6 +19,8 @@ import { ProductList } from '../product-list/product-list';
   styleUrl: './product-details.css'
 })
 export class ProductDetails implements OnInit {
+
+  productService = inject(ProductService);
 
   @Input() productName: string = "";
   @Input() productDescription: string = "";
@@ -51,14 +54,15 @@ export class ProductDetails implements OnInit {
 
       this.productId = Number(id);
 
-      const product = ProductList.products.find(
-        p => p.id === this.productId
+      const product = this.productService.getProductById(
+        this.productId
       );
 
       this.productFound = !!product;
 
       if (product) {
         this.productName = product.name;
+        this.productDescription = product.description;
         this.productPrice = product.price;
         this.productImage = product.image;
         this.productCategory = product.category;

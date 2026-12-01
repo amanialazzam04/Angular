@@ -12,9 +12,10 @@ import { Footer } from './footer/footer';
 import { Home } from './home/home';
 import { Categories } from './categories/categories';
 import { NotFound } from './not-found/not-found';
+import { AddProduct } from './add-product/add-product';
 
 @NgModule({
-  declarations: [App, Header, Navbar, ProductList, Footer, Home, Categories, NotFound],
+  declarations: [App, Header, Navbar, ProductList, Footer, Home, Categories, NotFound, AddProduct],
 
   imports: [BrowserModule, AppRoutingModule, FormsModule, ProductDetails, ShoppingCart],
 
