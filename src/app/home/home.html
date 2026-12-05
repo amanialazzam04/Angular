@@ -1,66 +1,83 @@
 <section class="hero">
-  <h1>Welcome to ElectroShop</h1>
+
+  <h1>{{ welcomeMessage | titlecase }}</h1>
 
   <p>Your favorite store for electronics and accessories.</p>
 
   <a routerLink="/products">Shop Now</a>
 
   <a routerLink="/categories">View Categories</a>
+
 </section>
-<section class="overview">
 
-  <h2>ELECTROSHOP OVERVIEW</h2>
 
-  <div class="overview-container">
+<section class="statistics">
 
-    <div class="overview-card">
+  <h2>Shopping Statistics</h2>
+
+  <div class="stats-container">
+
+    <div class="stat-card">
       <h3>{{ totalProducts }}</h3>
       <p>Total Products</p>
     </div>
 
-    <div class="overview-card">
+    <div class="stat-card">
       <h3>{{ availableProducts }}</h3>
       <p>Available Products</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>{{ discountedProducts }}</h3>
+      <p>Discounted Products</p>
     </div>
 
   </div>
 
 </section>
 
-<section class="offers">
-  <h2>Special Offers</h2>
-
-  <p>Get up to 20% off on selected products!</p>
-
-  <a routerLink="/products">Explore Products</a>
-</section>
 
 <section class="featured">
 
   <h2>Featured Products</h2>
 
-  <div class="featured-container">
+  <div class="products-container">
 
-    @for (product of featuredProducts; track product.id) {
+    @for (product of products | slice:0:4; track product.id) {
 
-      <div class="featured-card">
+      <div class="product-card">
 
         <img [src]="product.image" [alt]="product.name">
 
         <h3>{{ product.name }}</h3>
 
-        <p>Price: {{ product.price }} JD</p>
+        <p class="price">
+          {{ product.price | currency:'JOD':'code':'1.2-2' }}
+        </p>
 
-        <a [routerLink]="['/products', product.id]">
+        <p class="discount">
+          Discount: {{ product.discount | percent }}
+        </p>
+
+        <a [routerLink]="['/product', product.id]">
           View Details
         </a>
 
       </div>
 
-    } @empty {
-      <p>No featured products available.</p>
     }
 
   </div>
+
+</section>
+
+
+<section class="offers">
+
+  <h2>Special Offers</h2>
+
+  <p>Discover our latest discounts on selected products!</p>
+
+  <a routerLink="/special-offers">Explore Offers</a>
 
 </section>

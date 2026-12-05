@@ -1,53 +1,106 @@
-<h2>Product Details</h2>
-
 @if (productFound) {
 
-  <img [src]="productImage" [alt]="productName">
+  <h2>Product Details</h2>
 
-  <h3>{{ productName }}</h3>
+  <div class="details-container">
 
-  <p>{{ productDescription }}</p>
+    <div class="product-image">
 
-  <p class="price">Price: {{ productPrice }} JD</p>
+      <img [src]="productImage"
+           [alt]="productName">
 
-  <p>Category: {{ productCategory }}</p>
+    </div>
 
-  @if (isAvailable) {
-    <p class="available">In Stock</p>
-  } @else {
-    <p class="unavailable">Out of Stock</p>
-  }
+    <div class="product-info">
 
-  @if (productDiscount > 0) {
-    <p>Discount: {{ productDiscount }}%</p>
-  } @else {
-    <p>No Discount</p>
-  }
+      <h1>{{ productName | titlecase }}</h1>
 
-  <button (click)="decreaseQuantity()">-</button>
+      <p class="category">
+        Category: {{ productCategory | titlecase }}
+      </p>
 
-  <span>{{ quantity() }}</span>
+      <p class="description">
+        {{ productDescription | slice:0:150 }}
+      </p>
 
-  <button (click)="increaseQuantity()">+</button>
+      <p class="original-price">
+        Original Price:
+        {{ productPrice | currency:'JOD':'code':'1.2-2' }}
+      </p>
 
-  <br><br>
+      <p class="discount">
+        Discount: {{ productDiscount | percent }}
+      </p>
 
-  <button
-    [disabled]="!isAvailable"
-    (click)="addToCart()">
-    Add to Cart
-  </button>
+      <p class="final-price">
+        Final Price:
+        {{ getFinalPrice() | number:'1.2-2' }} JOD
+      </p>
+
+      @if (productDiscount > 0) {
+
+        <p class="offer">Special Offer</p>
+
+      }
+
+      <p [ngClass]="{
+        'available': isAvailable,
+        'unavailable': !isAvailable
+      }">
+
+        @if (isAvailable) {
+          In Stock
+        } @else {
+          Out of Stock
+        }
+
+      </p>
+
+      <div class="quantity">
+
+        <button (click)="decreaseQuantity()">-</button>
+
+        <span>{{ quantity() }}</span>
+
+        <button (click)="increaseQuantity()">+</button>
+
+      </div>
+
+      <p>
+        Total Price:
+        {{ getFinalPrice() * quantity()
+           | currency:'JOD':'code':'1.2-2' }}
+      </p>
+
+      <button
+        class="cart-button"
+        [disabled]="!isAvailable"
+        (click)="addToCart()">
+
+        Add to Cart
+
+      </button>
+
+      <a routerLink="/products">
+        Back to Products
+      </a>
+
+    </div>
+
+  </div>
 
 } @else {
 
-  <h3>Product Not Found</h3>
+  <div class="not-found">
 
-  <p>The requested product does not exist.</p>
+    <h2>Product Not Found</h2>
+
+    <p>The selected product does not exist.</p>
+
+    <a routerLink="/products">
+      Back to Products
+    </a>
+
+  </div>
 
 }
-
-<br><br>
-
-<button routerLink="/products">
-  Back to Products
-</button>

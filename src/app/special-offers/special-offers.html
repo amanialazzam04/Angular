@@ -1,0 +1,57 @@
+<section class="offers-header">
+
+  <h1>Special Offers</h1>
+
+  <p>Discover our best deals and save more!</p>
+
+</section>
+
+@if (offers.length === 0) {
+
+  <p class="message">No special offers available.</p>
+
+} @else {
+
+  <div class="offers-container">
+
+    @for (product of offers | slice:0:6; track product.id) {
+
+      <div class="offer-card">
+
+        <span class="discount-badge">
+          {{ product.discount | percent }} OFF
+        </span>
+
+        <img [src]="product.image"
+             [alt]="product.name">
+
+        <h3>{{ product.name | titlecase }}</h3>
+
+        <p>{{ product.category | titlecase }}</p>
+
+        <p class="old-price">
+          {{ product.price | currency:'JOD':'code':'1.2-2' }}
+        </p>
+
+        <p class="final-price">
+          {{ getFinalPrice(product)
+             | currency:'JOD':'code':'1.2-2' }}
+        </p>
+
+        <p class="saving">
+          You Save:
+          {{ product.price * product.discount
+             | currency:'JOD':'code':'1.2-2' }}
+        </p>
+
+        <a [routerLink]="['/products', product.id]">
+          View Details
+        </a>
+
+      </div>
+
+    }
+
+  </div>
+
+}

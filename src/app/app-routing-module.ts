@@ -8,6 +8,7 @@ import { Categories } from './categories/categories';
 import { ProductDetails } from './product-details/product-details';
 import { NotFound } from './not-found/not-found';
 import { AddProduct } from './add-product/add-product';
+import { SpecialOffers } from './special-offers/special-offers';
 
 const routes: Routes = [
   { path: 'add-product', component: AddProduct },
@@ -16,6 +17,7 @@ const routes: Routes = [
   { path: 'products', component: ProductList },
   { path: 'categories', component: Categories },
   { path: 'products/:id', component: ProductDetails },
+  { path: 'special-offers', component: SpecialOffers },
   { path: '**', component: NotFound }
 ];
 

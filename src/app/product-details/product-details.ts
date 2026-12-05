@@ -8,13 +8,14 @@ import {
   inject
 } from '@angular/core';
 
+import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ProductService } from '../services/product.service';
 
 @Component({
   selector: 'app-product-details',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, CommonModule],
   templateUrl: './product-details.html',
   styleUrl: './product-details.css'
 })
@@ -73,6 +74,11 @@ export class ProductDetails implements OnInit {
 
     });
 
+  }
+
+  getFinalPrice(): number {
+    return this.productPrice -
+      (this.productPrice * this.productDiscount);
   }
 
   increaseQuantity(): void {

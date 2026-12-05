@@ -13,9 +13,21 @@ import { Home } from './home/home';
 import { Categories } from './categories/categories';
 import { NotFound } from './not-found/not-found';
 import { AddProduct } from './add-product/add-product';
+import { SpecialOffers } from './special-offers/special-offers';
 
 @NgModule({
-  declarations: [App, Header, Navbar, ProductList, Footer, Home, Categories, NotFound, AddProduct],
+  declarations: [
+    App,
+    Header,
+    Navbar,
+    ProductList,
+    Footer,
+    Home,
+    Categories,
+    NotFound,
+    AddProduct,
+    SpecialOffers,
+  ],
 
   imports: [BrowserModule, AppRoutingModule, FormsModule, ProductDetails, ShoppingCart],
 

@@ -2,30 +2,121 @@
 
 @if (isLoading()) {
 
-  <p class="loading">Loading categories...</p>
+  <p class="message">Loading categories...</p>
 
 } @else {
 
   <div class="categories-container">
 
+    <button
+      (click)="selectCategory('All Products')"
+      [ngClass]="{
+        'active': selectedCategory() === 'All Products'
+      }">
+
+      All Products
+      ({{ productService.getProducts().length }})
+
+    </button>
+
     @for (category of categories(); track category) {
 
-      <div class="category-card">
+      <button
+        (click)="selectCategory(category)"
+        [ngClass]="{
+          'active': selectedCategory() === category
+        }">
 
-        <h3>{{ category }}</h3>
+        {{ category | titlecase }}
+        ({{ getCategoryCount(category) }})
 
-        <button routerLink="/products">
-          View Products
-        </button>
-
-      </div>
-
-    } @empty {
-
-      <p>No categories found.</p>
+      </button>
 
     }
 
   </div>
+
+  <div class="category-message">
+
+    @switch (selectedCategory()) {
+
+      @case ('Laptops') {
+        <p>Discover our latest laptops.</p>
+      }
+
+      @case ('Smartphones') {
+        <p>Explore our latest smartphones.</p>
+      }
+
+      @case ('Electronics') {
+        <p>Explore our latest electronic devices.</p>
+      }
+
+      @case ('Gaming') {
+        <p>Discover gaming products.</p>
+      }
+
+      @case ('Accessories') {
+        <p>Find accessories for your devices.</p>
+      }
+
+      @case ('Home Appliances') {
+        <p>Explore home appliances.</p>
+      }
+
+      @default {
+        <p>Explore all our products.</p>
+      }
+
+    }
+
+  </div>
+
+  <h2>{{ selectedCategory() | titlecase }}</h2>
+
+  @if (products().length === 0) {
+
+    <p class="message">No products found in this category.</p>
+
+  } @else {
+
+    <div class="products-container">
+
+      @for (product of products(); track product.id) {
+
+        <div class="product-card">
+
+          <img [src]="product.image"
+               [alt]="product.name">
+
+          <h3>{{ product.name | titlecase }}</h3>
+
+          <p>
+            {{ product.category | titlecase }}
+          </p>
+
+          <p class="price">
+            {{ product.price | currency:'JOD':'code':'1.2-2' }}
+          </p>
+
+          @if (product.discount > 0) {
+
+            <p class="discount">
+              Discount: {{ product.discount | percent }}
+            </p>
+
+          }
+
+          <a [routerLink]="['/products', product.id]">
+            View Details
+          </a>
+
+        </div>
+
+      }
+
+    </div>
+
+  }
 
 }
